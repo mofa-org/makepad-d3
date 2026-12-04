@@ -44,6 +44,7 @@
 //! let event = source.poll();
 //! ```
 
+mod backpressure;
 mod chart_data;
 mod dataset;
 mod observable;
@@ -52,6 +53,12 @@ mod point;
 mod polling;
 mod source;
 mod streaming;
+
+// Backpressure streaming data source
+pub use backpressure::{
+    BackpressureConfig, BackpressureError, BackpressureSender, BackpressureStats,
+    BackpressureStrategy, BackpressureStreamingSource,
+};
 
 // Core data structures
 pub use chart_data::ChartData;
